@@ -522,6 +522,9 @@ const onUrlUpdated = async (tab) => {
         return;
     }
     await PopupList.add(tab.windowId);
+    if (tab.url.startsWith("chrome-extension://")) {
+        return;
+    }
     const popupAsTab = await new PopupAsTab().load();
     if (popupAsTab.isEnabled() && !popupAsTab.isInExclusionList(tab.url)) {
         const parent = await chrome.windows.getLastFocused({ windowTypes: [chrome.windows.CreateType.NORMAL] });
